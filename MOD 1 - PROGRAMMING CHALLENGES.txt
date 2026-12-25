@@ -1,0 +1,160 @@
+MODULE 1 – PROGRAMMING CHALLENGES
+Algorithmic Toolbox – UC San Diego
+Language: Python | Level: Beginner
+1. Introduction to Programming Challenges
+Definition:
+
+A programming challenge is a problem that requires us to write an efficient program to produce the correct output for a given input.
+
+Important concepts:
+1. Understand the problem statement.
+2. Identify the input and output.
+3. Develop the algorithm.
+4. Write the Python program.
+5. Test the program using different test cases.
+6. Analyze time and space complexity.
+PROGRAM 1 – SUM OF TWO DIGITS
+1. Problem Statement
+Given two integers, calculate and print their sum.
+
+Input:
+Two integers a and b.
+
+Output:
+Print the sum of the two integers.
+2. Concept
+Addition is a basic arithmetic operation used to calculate the total of two numbers.
+
+Formula:
+\[
+Sum = a+b
+\]
+
+3. Algorithm
+1. Start.
+2. Read two integers.
+3. Add both integers.
+4. Print the result.
+5. Stop.
+4. Python Program
+
+a, b = map(int, input().split())
+
+print(a + b)
+
+
+
+5. Sample Input and Output
+Input
+7 5
+
+
+Output
+12
+
+
+
+6. Explanation
+- input() reads the input.
+- split() separates the two numbers.
+- map(int, ...) converts them into integers.
+- a + b calculates the sum.
+- print() displays the result.
+7. Complexity
+- Time Complexity: \(O(1)\)
+- Space Complexity: \(O(1)\)
+PROGRAM 2 – MAXIMUM PAIRWISE PRODUCT
+1. Problem Statement
+Given a sequence of integers, find the maximum product of two different elements.
+
+Input:
+- First line contains an integer n.
+- Second line contains n integers.
+Output:
+
+Print the maximum pairwise product.
+2. Concept
+Maximum Pairwise Product means finding two different elements whose multiplication gives the largest possible value.
+
+Formula:
+\[
+Maximum = a_i \times a_j
+\]
+
+Where \(i \neq j\).
+3. Example
+Input numbers:
+5
+1 5 3 8 2
+
+
+Possible maximum values:
+- 8 × 5 = 40
+- 8 × 3 = 24
+- 8 × 2 = 16
+Therefore, maximum product = 40.
+4. Algorithm
+1. Start.
+2. Read the number of elements.
+3. Read the list of integers.
+4. Find the two largest elements.
+5. Multiply those two elements.
+6. Print the result.
+7. Stop.
+5. Python Program – Efficient Solution
+
+n = int(input())
+numbers = list(map(int, input().split()))
+
+numbers.sort()
+
+max_product = numbers[-1] * numbers[-2]
+
+print(max_product)
+
+
+
+6. Sample Input and Output
+Input
+5
+1 5 3 8 2
+
+
+Output
+40
+
+
+
+7. Explanation
+Given list:
+[1, 5, 3, 8, 2]
+
+
+After sorting:
+[1, 2, 3, 5, 8]
+
+
+Two largest numbers:
+8 and 5
+
+
+Multiplication:
+8 * 5 = 40
+
+
+Final answer:
+40
+
+
+8. Complexity
+- Time Complexity: \(O(n\log n)\) because of sorting.
+- Space Complexity: \(O(n)\) for the sorted list operation in Python.
+Important Interview Concepts – Module 1
+Concept	Meaning
+Algorithm	Step-by-step solution
+Input	Data given to program
+Output	Result produced
+Test Case	Input used to test a program
+Time Complexity	Measures how running time grows
+Space Complexity	Measures additional memory usage
+Sorting	Arranging elements in order
