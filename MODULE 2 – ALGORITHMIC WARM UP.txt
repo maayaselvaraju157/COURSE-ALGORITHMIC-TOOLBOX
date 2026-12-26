@@ -1,0 +1,608 @@
+MODULE 2 – ALGORITHMIC WARM UP
+Algorithmic Toolbox – UC San Diego
+Python
+Beginner Level
+8 Programming Problems
+
+1. Introduction
+Definition:
+
+Algorithmic Warm Up is the process of learning basic algorithms and mathematical techniques used to solve programming problems efficiently.
+
+In this module, we learn Fibonacci numbers, GCD, LCM and mathematical properties of Fibonacci numbers.
+Topics covered
+1. Fibonacci Number
+2. Last Digit of Fibonacci Number
+3. Greatest Common Divisor (GCD)
+4. Least Common Multiple (LCM)
+5. Fibonacci Number Again
+6. Last Digit of the Sum of Fibonacci Numbers
+7. Last Digit of the Sum of Fibonacci Numbers Again
+8. Last Digit of the Sum of Squares of Fibonacci Numbers
+PROGRAM 1 – FIBONACCI NUMBER
+1. Problem Statement
+Given an integer n, find the nth Fibonacci number.
+2. Concept
+The Fibonacci sequence is a sequence in which each number is the sum of the previous two numbers.
+
+Formula:
+\[
+F(n)=F(n-1)+F(n-2)
+\]
+
+Initial values:
+\[
+F(0)=0,\quad F(1)=1
+\]
+
+3. Example
+0, 1, 1, 2, 3, 5, 8, 13, 21
+
+
+If n = 6, the answer is 8.
+4. Algorithm
+1. Read integer n.
+2. Initialize a = 0 and b = 1.
+3. Repeat n times.
+4. Calculate the next Fibonacci number.
+5. Print the result.
+5. Python Program
+
+def fibonacci(n):
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, a + b
+
+    return a
+
+
+n = int(input())
+print(fibonacci(n))
+
+
+
+6. Sample Input and Output
+Input:
+6
+
+Output:
+8
+
+
+Complexity:
+- Time: O(n)
+- Space: O(1)
+PROGRAM 2 – LAST DIGIT OF FIBONACCI NUMBER
+1. Problem Statement
+Given an integer n, find the last digit of the nth Fibonacci number.
+2. Concept
+The last digit of a number is obtained using the modulo operator % 10.
+
+Formula:
+\[
+LastDigit=F(n)\bmod 10
+\]
+
+3. Example
+Fibonacci sequence:
+0, 1, 1, 2, 3, 5, 8, 13, 21
+
+
+For n = 7:
+\[
+F(7)=13
+\]
+
+Last digit = 3.
+4. Python Program
+
+def fibonacci_last_digit(n):
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, (a + b) % 10
+
+    return a
+
+
+n = int(input())
+print(fibonacci_last_digit(n))
+
+
+
+5. Sample Input and Output
+Input:
+7
+
+Output:
+3
+
+
+Complexity:
+- Time: O(n)
+- Space: O(1)
+PROGRAM 3 – GREATEST COMMON DIVISOR (GCD)
+1. Problem Statement
+Given two integers a and b, find their greatest common divisor.
+2. Concept
+GCD is the largest positive integer that divides two numbers without leaving a remainder.
+
+Example:
+
+Numbers: 12 and 18
+
+Factors of 12: 1, 2, 3, 4, 6, 12
+
+Factors of 18: 1, 2, 3, 6, 9, 18
+
+Common factors: 1, 2, 3, 6.
+
+Therefore:
+\[
+GCD(12,18)=6
+\]
+
+3. Euclidean Algorithm
+The Euclidean algorithm is an efficient method to find GCD.
+
+Formula:
+\[
+GCD(a,b)=GCD(b,a\bmod b)
+\]
+
+Repeat until b becomes zero.
+4. Python Program
+
+def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+
+    return a
+
+
+a, b = map(int, input().split())
+print(gcd(a, b))
+
+
+
+5. Sample Input and Output
+Input:
+12 18
+
+Output:
+6
+
+
+Complexity:
+- Time: O(log(min(a,b)))
+- Space: O(1)
+PROGRAM 4 – LEAST COMMON MULTIPLE (LCM)
+1. Problem Statement
+Given two integers a and b, find their least common multiple.
+2. Concept
+LCM is the smallest positive integer that is exactly divisible by both numbers.
+
+Example:
+
+Numbers: 4 and 6
+
+Multiples of 4: 4, 8, 12, 16...
+
+Multiples of 6: 6, 12, 18...
+
+Therefore:
+\[
+LCM(4,6)=12
+\]
+
+3. Formula
+\[
+LCM(a,b)=\frac{|a\times b|}{GCD(a,b)}
+\]
+
+4. Python Program
+
+def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+
+    return a
+
+
+def lcm(a, b):
+    if a == 0 or b == 0:
+        return 0
+
+    return abs(a * b) // gcd(a, b)
+
+
+a, b = map(int, input().split())
+print(lcm(a, b))
+
+
+
+5. Sample Input and Output
+Input:
+4 6
+
+Output:
+12
+
+
+Complexity:
+- Time: O(log(min(a,b)))
+- Space: O(1)
+PROGRAM 5 – FIBONACCI NUMBER AGAIN
+1. Problem Statement
+Given two integers n and m, find the remainder of the nth Fibonacci number when divided by m.
+2. Concept – Pisano Period
+The Fibonacci sequence modulo m repeats after a certain number of terms. This repeating length is called the Pisano Period.
+
+Example: Fibonacci numbers modulo 3:
+0, 1, 1, 2, 0, 2, 2, 1, 0, 1, ...
+
+
+The sequence repeats every 8 numbers.
+
+Therefore, Pisano period = 8.
+3. Formula
+\[
+F(n)\bmod m=F(n\bmod p)\bmod m
+\]
+
+Where p is the Pisano period of m.
+4. Python Program
+
+def pisano_period(m):
+    if m == 1:
+        return 1
+
+    previous, current = 0, 1
+
+    for i in range(m * m):
+        previous, current = current, (previous + current) % m
+
+        if previous == 0 and current == 1:
+            return i + 1
+
+
+def fibonacci_again(n, m):
+    period = pisano_period(m)
+    n = n % period
+
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, (a + b) % m
+
+    return a
+
+
+n, m = map(int, input().split())
+print(fibonacci_again(n, m))
+
+
+
+5. Sample Input and Output
+Input:
+10 2
+
+Output:
+1
+
+
+Explanation:
+- F(10) = 55
+- 55 % 2 = 1
+Complexity:
+- Time: O(m² + m)
+- Space: O(1)
+PROGRAM 6 – LAST DIGIT OF THE SUM OF FIBONACCI NUMBERS
+1. Problem Statement
+Given an integer n, find the last digit of the sum of Fibonacci numbers from F(0) to F(n).
+2. Concept
+Instead of calculating every Fibonacci number and adding them, we use a mathematical formula.
+
+Formula:
+\[
+F(0)+F(1)+...+F(n)=F(n+2)-1
+\]
+
+To find the last digit:
+\[
+Answer=(F(n+2)-1)\bmod 10
+\]
+
+3. Example
+For n = 3:
+F(0) = 0
+F(1) = 1
+F(2) = 1
+F(3) = 2
+
+
+Sum = 0 + 1 + 1 + 2 = 4.
+
+Answer = 4.
+4. Python Program
+
+def fibonacci_mod(n, m):
+    if m == 1:
+        return 0
+
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, (a + b) % m
+
+    return a
+
+
+def fibonacci_sum_last_digit(n):
+    return (fibonacci_mod(n + 2, 10) - 1) % 10
+
+
+n = int(input())
+print(fibonacci_sum_last_digit(n))
+
+
+
+5. Sample Input and Output
+Input:
+3
+
+Output:
+4
+
+
+Complexity:
+- Time: O(n)
+- Space: O(1)
+PROGRAM 7 – LAST DIGIT OF THE SUM OF FIBONACCI NUMBERS AGAIN
+1. Problem Statement
+Given two integers m and n, find the last digit of the sum of Fibonacci numbers from F(m) to F(n), inclusive.
+2. Concept
+We use the Fibonacci sum formula to avoid calculating every Fibonacci number.
+
+Formula:
+\[
+F(m)+...+F(n)
+\]
+
+\[
+=F(n+2)-F(m+1)
+\]
+
+Therefore:
+\[
+Answer=(F(n+2)-F(m+1))\bmod 10
+\]
+
+3. Example
+For m = 3 and n = 7:
+F(3) = 2
+F(4) = 3
+F(5) = 5
+F(6) = 8
+F(7) = 13
+
+
+Sum = 2 + 3 + 5 + 8 + 13 = 31.
+
+Last digit = 1.
+4. Python Program
+
+def fibonacci_mod(n, m):
+    if m == 1:
+        return 0
+
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, (a + b) % m
+
+    return a
+
+
+def fibonacci_partial_sum(m, n):
+    return (fibonacci_mod(n + 2, 10) -
+            fibonacci_mod(m + 1, 10)) % 10
+
+
+m, n = map(int, input().split())
+print(fibonacci_partial_sum(m, n))
+
+
+
+5. Sample Input and Output
+Input:
+3 7
+
+Output:
+1
+
+
+Complexity:
+- Time: O(n)
+- Space: O(1)
+PROGRAM 8 – LAST DIGIT OF THE SUM OF SQUARES OF FIBONACCI NUMBERS
+1. Problem Statement
+Given an integer n, find the last digit of the sum of squares of Fibonacci numbers from F(0) to F(n).
+2. Concept
+A square means multiplying a number by itself.
+
+Example:
+\[
+3^2=3\times3=9
+\]
+
+We use the mathematical identity:
+\[
+F(0)^2+F(1)^2+...+F(n)^2
+\]
+
+\[
+=F(n)\times F(n+1)
+\]
+
+To find the last digit:
+\[
+Answer=(F(n)\times F(n+1))\bmod 10
+\]
+
+3. Example
+For n = 3:
+F(0) = 0
+F(1) = 1
+F(2) = 1
+F(3) = 2
+
+
+Sum of squares:
+\[
+0^2+1^2+1^2+2^2=6
+\]
+
+Answer = 6.
+4. Python Program
+
+def fibonacci_mod(n, m):
+    if m == 1:
+        return 0
+
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, (a + b) % m
+
+    return a
+
+
+def fibonacci_sum_squares(n):
+    a = fibonacci_mod(n, 10)
+    b = fibonacci_mod(n + 1, 10)
+
+    return (a * b) % 10
+
+
+n = int(input())
+print(fibonacci_sum_squares(n))
+
+
+
+5. Sample Input and Output
+Input:
+3
+
+Output:
+6
+
+
+Complexity:
+- Time: O(n)
+- Space: O(1)
+IMPORTANT REVISION – MODULE 2
+For Programs 6, 7 and 8, the earlier versions use a loop up to n. That may be too slow for very large Coursera test cases.
+
+The following is the optimized version you should use for assignments.
+Optimized Fibonacci helper
+The last digits of Fibonacci numbers repeat every 60 terms when taking modulo 10.
+\[
+F(n)\bmod 10=F(n\bmod60)\bmod10
+\]
+
+Use this helper in Programs 6, 7 and 8:
+
+def fibonacci_mod10(n):
+    n = n % 60
+
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, (a + b) % 10
+
+    return a
+
+
+
+Program 6 – Optimized
+
+def fibonacci_mod10(n):
+    n %= 60
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, (a + b) % 10
+
+    return a
+
+
+n = int(input())
+print((fibonacci_mod10(n + 2) - 1) % 10)
+
+
+
+Program 7 – Optimized
+
+def fibonacci_mod10(n):
+    n %= 60
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, (a + b) % 10
+
+    return a
+
+
+m, n = map(int, input().split())
+
+result = (fibonacci_mod10(n + 2) -
+          fibonacci_mod10(m + 1)) % 10
+
+print(result)
+
+
+
+Program 8 – Optimized
+
+def fibonacci_mod10(n):
+    n %= 60
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, (a + b) % 10
+
+    return a
+
+
+n = int(input())
+
+result = (fibonacci_mod10(n) *
+          fibonacci_mod10(n + 1)) % 10
+
+print(result)
+
+
+
+Optimized complexity for Programs 6–8: O(1) time and O(1) space, since the loop runs at most 59 times.
+Module 2 – Important formulas for revision
+Topic	Formula
+Fibonacci	F(n) = F(n−1) + F(n−2)
+Last digit	F(n) % 10
+GCD	GCD(a,b) = GCD(b,a % b)
+LCM	abs(a × b) / GCD(a,b)
+Fibonacci Again	Use Pisano Period
+Sum of Fibonacci	F(n+2) − 1
+Partial Sum	F(n+2) − F(m+1)
+Sum of Squares	F(n) × F(n+1)
+Important Python concepts learned
+1. for loop
+2. while loop
+3. Functions (def)
+4. return
+5. Modulo operator (%)
+6. Multiple assignment
+7. Euclidean algorithm
+8. Pisano period
+9. Mathematical optimization
