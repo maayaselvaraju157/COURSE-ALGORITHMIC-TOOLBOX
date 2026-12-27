@@ -1,0 +1,487 @@
+MODULE 3 – GREEDY ALGORITHMS
+Algorithmic Toolbox – UC San Diego
+Python
+Beginner Level
+Assignment Notes
+
+1. Introduction to Greedy Algorithms
+Definition:
+
+A Greedy Algorithm is an algorithmic technique that makes the best possible choice at each step to find a solution to a problem.
+
+It selects the locally optimal choice at every step with the aim of obtaining a globally optimal solution.
+Important characteristics
+1. Makes the best choice at the current step.
+2. Does not usually reconsider previous choices.
+3. Solves problems step by step.
+4. Often provides efficient solutions.
+Real-life example
+Suppose you need to pay ₹28 using the minimum number of ₹10, ₹5 and ₹1 coins.
+
+Choose:
+- ₹10
+- ₹10
+- ₹5
+- ₹1
+- ₹1
+- ₹1
+Total = ₹28.
+
+Number of coins = 6.
+PROGRAM 1 – MONEY CHANGE
+1. Problem Statement
+Given an amount of money, find the minimum number of coins needed to change the amount using denominations 1, 5 and 10.
+2. Concept
+We always select the largest possible coin first.
+
+Available coins: 1, 5, 10.
+3. Algorithm
+1. Read the amount.
+2. Divide the amount by 10.
+3. Calculate the remaining amount.
+4. Use 5-rupee coins.
+5. Use 1-rupee coins for the remaining amount.
+6. Print the total number of coins.
+4. Python Program
+
+def money_change(money):
+    coins = [10, 5, 1]
+    count = 0
+
+    for coin in coins:
+        count += money // coin
+        money %= coin
+
+    return count
+
+
+money = int(input())
+print(money_change(money))
+
+
+
+5. Sample Input and Output
+Input:
+28
+
+Output:
+6
+
+
+Complexity:
+- Time: O(1)
+- Space: O(1)
+PROGRAM 2 – MAXIMUM VALUE OF THE LOOT
+1. Problem Statement
+A thief wants to collect items with maximum total value without exceeding the given capacity of a bag.
+
+Items can be divided into fractions.
+
+Find the maximum possible value.
+2. Concept – Fractional Knapsack
+Fractional Knapsack is a greedy algorithm that selects items based on their value-to-weight ratio.
+
+Formula:
+\[
+Ratio=\frac{Value}{Weight}
+\]
+
+Choose items with the highest ratio first.
+3. Algorithm
+1. Read the number of items and bag capacity.
+2. Read the values and weights.
+3. Calculate the value-to-weight ratio.
+4. Sort items in descending order of ratio.
+5. Select items until the bag is full.
+6. If necessary, take a fraction of the last item.
+7. Print the maximum value.
+4. Python Program
+
+def fractional_knapsack(capacity, items):
+    items.sort(key=lambda x: x[0] / x[1],
+               reverse=True)
+
+    total_value = 0
+
+    for value, weight in items:
+        if capacity == 0:
+            break
+
+        amount = min(capacity, weight)
+
+        total_value += amount * (value / weight)
+        capacity -= amount
+
+    return total_value
+
+
+n, capacity = map(int, input().split())
+
+items = []
+
+for i in range(n):
+    value, weight = map(int, input().split())
+    items.append((value, weight))
+
+print(f"{fractional_knapsack(capacity, items):.10f}")
+
+
+
+5. Sample Input and Output
+Input:
+3 50
+60 20
+100 50
+120 30
+
+Output:
+180.0000000000
+
+
+Complexity:
+- Time: O(n log n)
+- Space: O(n)
+PROGRAM 3 – CAR FUELING
+1. Problem Statement
+A car needs to travel a given distance. The car can travel a maximum distance of m using a full tank.
+
+Given the locations of available fuel stations, find the minimum number of refills required to reach the destination.
+
+If reaching the destination is impossible, print -1.
+2. Concept
+The greedy approach selects the farthest reachable fuel station whenever refueling is necessary.
+3. Algorithm
+1. Read the total distance.
+2. Read the maximum distance the car can travel.
+3. Read the number of fuel stations.
+4. Add starting and destination positions.
+5. Move to the farthest reachable station.
+6. Count the refills.
+7. If no station is reachable, return -1.
+4. Python Program
+
+def car_fueling(distance, tank, stops):
+    stops = [0] + stops + [distance]
+
+    num_refills = 0
+    current = 0
+
+    while current < len(stops) - 1:
+        last = current
+
+        while (current < len(stops) - 1 and
+               stops[current + 1] - stops[last] <= tank):
+            current += 1
+
+        if current == last:
+            return -1
+
+        if current < len(stops) - 1:
+            num_refills += 1
+
+    return num_refills
+
+
+d = int(input())
+m = int(input())
+n = int(input())
+stops = list(map(int, input().split())) if n > 0 else []
+
+print(car_fueling(d, m, stops))
+
+
+
+5. Sample Input and Output
+Input:
+950
+400
+4
+200 375 550 750
+
+Output:
+2
+
+
+Complexity:
+- Time: O(n)
+- Space: O(n)
+PROGRAM 4 – MAXIMUM ADVERTISEMENT REVENUE
+1. Problem Statement
+Given two sequences of numbers, find the maximum possible sum of products by arranging their elements in the best possible order.
+2. Concept – Maximum Dot Product
+To get maximum revenue, multiply the largest number in the first sequence by the largest number in the second sequence.
+
+Formula:
+\[
+Revenue=\sum_{i=1}^{n}a_i\times b_i
+\]
+
+3. Algorithm
+1. Read the number of elements.
+2. Read the first sequence.
+3. Read the second sequence.
+4. Sort both sequences in ascending order.
+5. Multiply corresponding elements.
+6. Add all products.
+7. Print the maximum revenue.
+4. Python Program
+
+def max_dot_product(a, b):
+    a.sort()
+    b.sort()
+
+    result = 0
+
+    for i in range(len(a)):
+        result += a[i] * b[i]
+
+    return result
+
+
+n = int(input())
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+
+print(max_dot_product(a, b))
+
+
+
+5. Sample Input and Output
+Input:
+3
+1 3 -5
+-2 4 1
+
+Output:
+23
+
+
+Explanation:
+
+Sorted arrays:
+a = [-5, 1, 3]
+b = [-2, 1, 4]
+
+
+Products:
+(-5 * -2) + (1 * 1) + (3 * 4)
+= 10 + 1 + 12
+= 23
+
+
+Complexity:
+- Time: O(n log n)
+- Space: O(1) auxiliary space for sorting in place (Python sorting may use additional memory).
+PROGRAM 5 – COLLECTING SIGNATURES
+1. Problem Statement
+Given a set of segments, find the minimum number of points such that every segment contains at least one selected point.
+2. Concept
+This problem uses the Greedy Algorithm.
+
+We select the right endpoint of the segment that finishes earliest.
+
+This helps cover as many remaining segments as possible.
+3. Algorithm
+1. Read the number of segments.
+2. Read the starting and ending points.
+3. Sort segments by ending point.
+4. Select the ending point of the first segment.
+5. Check the remaining segments.
+6. If a segment is not covered, select its ending point.
+7. Print the minimum number of points and the selected points.
+4. Python Program
+
+def optimal_points(segments):
+    segments.sort(key=lambda x: x[1])
+
+    points = []
+    current_point = None
+
+    for start, end in segments:
+        if current_point is None or start > current_point:
+            current_point = end
+            points.append(current_point)
+
+    return points
+
+
+n = int(input())
+
+segments = []
+
+for i in range(n):
+    start, end = map(int, input().split())
+    segments.append((start, end))
+
+points = optimal_points(segments)
+
+print(len(points))
+print(*points)
+
+
+
+5. Sample Input and Output
+Input:
+3
+1 3
+2 5
+3 6
+
+Output:
+1
+3
+
+
+Explanation:
+
+The point 3 belongs to all three segments.
+
+Therefore, only one point is required.
+
+Complexity:
+- Time: O(n log n)
+- Space: O(n)
+PROGRAM 6 – MAXIMUM NUMBER OF PRIZES
+1. Problem Statement
+Given an integer n, divide it into the maximum number of distinct positive integers such that their sum equals n.
+2. Concept
+The greedy method selects the smallest possible positive integer first, then increases the selected number.
+
+For example:
+
+n = 8
+\[
+8=1+2+5
+\]
+
+The maximum number of distinct summands is 3.
+3. Algorithm
+1. Read integer n.
+2. Initialize an empty list.
+3. Start with number 1.
+4. Add the number if the remaining value is greater than the next number.
+5. Otherwise, add the remaining value.
+6. Print the number of summands and the list.
+4. Python Program
+
+def optimal_summands(n):
+    summands = []
+    k = 1
+
+    while n > 0:
+        if n - k > k:
+            summands.append(k)
+            n -= k
+            k += 1
+        else:
+            summands.append(n)
+            break
+
+    return summands
+
+
+n = int(input())
+
+result = optimal_summands(n)
+
+print(len(result))
+print(*result)
+
+
+
+5. Sample Input and Output
+Input:
+8
+
+Output:
+3
+1 2 5
+
+
+Complexity:
+- Time: O(√n)
+- Space: O(√n)
+PROGRAM 7 – MAXIMUM SALARY
+1. Problem Statement
+Given a list of non-negative integers, arrange them in such a way that they form the largest possible number.
+2. Concept
+We compare two numbers by concatenating them in different orders.
+
+For example:
+
+Numbers: 9 and 91.
+
+Compare:
+991
+919
+
+
+Since 991 is greater, place 9 before 91.
+3. Algorithm
+1. Read the number of integers.
+2. Read the integers as strings.
+3. Compare two numbers by concatenating them in both possible orders.
+4. Arrange the numbers to get the largest result.
+5. Join the numbers.
+6. Print the maximum salary.
+4. Python Program
+
+from functools import cmp_to_key
+
+def largest_number(numbers):
+    def compare(a, b):
+        if a + b > b + a:
+            return -1
+        elif a + b < b + a:
+            return 1
+        return 0
+
+    numbers.sort(key=cmp_to_key(compare))
+
+    result = ''.join(numbers)
+
+    if result[0] == '0':
+        return '0'
+
+    return result
+
+
+n = int(input())
+numbers = input().split()
+
+print(largest_number(numbers))
+
+
+
+5. Sample Input and Output
+Input:
+3
+9 91 90
+
+Output:
+99190
+
+
+Complexity:
+- Time: O(n log n × k), where k is the maximum number of digits in a number.
+- Space: O(n × k) for the resulting string and sorting-related storage.
+MODULE 3 – IMPORTANT REVISION NOTES
+Greedy Algorithm Problems Summary
+Program	Main concept
+Money Change	Coin selection
+Maximum Value of the Loot	Fractional Knapsack
+Car Fueling	Minimum refills
+Maximum Advertisement Revenue	Maximum Dot Product
+Collecting Signatures	Segment covering
+Maximum Number of Prizes	Distinct summands
+Maximum Salary	String comparison
+Important Python concepts
+1. sort() – Sorts elements.
+2. lambda – Creates a small anonymous function.
+3. reverse=True – Sorts in descending order.
+4. min() – Finds the smallest value.
+5. append() – Adds an element to a list.
+6. join() – Combines strings.
+7. cmp_to_key() – Custom sorting based on comparison.
+8. // – Integer division.
+9. % – Modulo operator.
