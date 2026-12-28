@@ -1,0 +1,537 @@
+MODULE 4 – DIVIDE AND CONQUER
+Algorithmic Toolbox – UC San Diego
+Python
+Beginner Level
+6 Programming Problems
+
+1. Introduction
+Definition:
+
+Divide and Conquer is an algorithmic technique that divides a large problem into smaller subproblems, solves them separately, and combines their results to get the final solution.
+Three main steps
+1. Divide: Divide the problem into smaller parts.
+2. Conquer: Solve each smaller problem.
+3. Combine: Combine the results to obtain the final answer.
+Real-life example
+Suppose you have 100 books and want to arrange them alphabetically.
+- Divide the books into smaller groups.
+- Arrange each group alphabetically.
+- Combine all groups.
+2. Topics covered
+According to your PyCharm screenshot:
+1. Binary Search
+2. Majority Element
+3. Improving QuickSort
+4. Number of Inversions
+5. Organizing a Lottery
+6. Closest Points
+PROGRAM 1 – BINARY SEARCH
+1. Problem Statement
+Given a sorted array and a list of query numbers, find the index of each query number in the array.
+
+If the number is not present, print -1.
+2. Concept
+Binary Search is an efficient searching algorithm that repeatedly divides the search interval into two halves.
+
+Important condition: The array must be sorted.
+3. Algorithm
+1. Read the sorted array.
+2. Read the query numbers.
+3. Initialize left and right pointers.
+4. Find the middle element.
+5. Compare the middle element with the target.
+6. If equal, return its index.
+7. If the target is larger, search the right half.
+8. Otherwise, search the left half.
+9. If not found, return -1.
+4. Python Program
+
+def binary_search(keys, query):
+    left = 0
+    right = len(keys) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if keys[mid] == query:
+            return mid
+
+        elif keys[mid] < query:
+            left = mid + 1
+
+        else:
+            right = mid - 1
+
+    return -1
+
+
+n = int(input())
+keys = list(map(int, input().split()))
+
+m = int(input())
+queries = list(map(int, input().split()))
+
+for q in queries:
+    print(binary_search(keys, q), end=" ")
+
+
+
+5. Sample Input and Output
+Input:
+5
+1 5 8 12 13
+5
+8 1 23 1 11
+
+Output:
+2 0 -1 0 -1
+
+
+6. Dry Run
+Array:
+[1, 5, 8, 12, 13]
+
+
+Target = 8
+- Left = 0
+- Right = 4
+- Mid = 2
+- Array[2] = 8
+Target found at index 2.
+7. Complexity
+- Time Complexity: O(log n)
+- Space Complexity: O(1)
+PROGRAM 2 – MAJORITY ELEMENT
+1. Problem Statement
+Given an array of integers, determine whether it contains a majority element.
+
+A majority element is an element that appears more than n/2 times.
+
+Print 1 if a majority element exists; otherwise, print 0.
+2. Concept
+We use the Boyer-Moore Voting Algorithm.
+
+It finds a possible majority element by maintaining a candidate and a counter.
+
+Then we verify whether the candidate occurs more than n/2 times.
+3. Algorithm
+1. Read the number of elements.
+2. Read the array.
+3. Initialize candidate and count.
+4. Find a possible majority candidate.
+5. Count the occurrences of the candidate.
+6. Check whether its frequency is greater than n/2.
+7. Print 1 or 0.
+4. Python Program
+
+def majority_element(a):
+    candidate = None
+    count = 0
+
+    for num in a:
+        if count == 0:
+            candidate = num
+
+        if num == candidate:
+            count += 1
+        else:
+            count -= 1
+
+    if a.count(candidate) > len(a) // 2:
+        return 1
+
+    return 0
+
+
+n = int(input())
+a = list(map(int, input().split()))
+
+print(majority_element(a))
+
+
+
+5. Sample Input and Output
+Input:
+5
+2 3 9 2 2
+
+Output:
+1
+
+
+Explanation:
+- Number 2 appears 3 times.
+- n = 5.
+- n/2 = 2.5.
+- 3 is greater than 2.5.
+Therefore, majority element exists.
+6. Complexity
+- Time Complexity: O(n)
+- Space Complexity: O(1) auxiliary space.
+PROGRAM 3 – IMPROVING QUICKSORT
+1. Problem Statement
+Given an array of integers, sort the elements in ascending order using the QuickSort algorithm.
+
+Improve QuickSort to handle arrays containing many repeated elements efficiently.
+2. Concept – QuickSort
+QuickSort is a sorting algorithm based on Divide and Conquer.
+
+It selects a pivot element and divides the array into smaller parts.
+
+Three-way partitioning:
+1. Elements smaller than pivot.
+2. Elements equal to pivot.
+3. Elements greater than pivot.
+3. Algorithm
+1. Read the array.
+2. Select a pivot element.
+3. Divide elements into three groups.
+4. Recursively sort smaller and greater groups.
+5. Combine the groups.
+6. Print the sorted array.
+4. Python Program
+
+def partition3(a, l, r):
+    pivot = a[l]
+
+    lt = l
+    gt = r
+    i = l
+
+    while i <= gt:
+        if a[i] < pivot:
+            a[i], a[lt] = a[lt], a[i]
+            lt += 1
+            i += 1
+
+        elif a[i] > pivot:
+            a[i], a[gt] = a[gt], a[i]
+            gt -= 1
+
+        else:
+            i += 1
+
+    return lt, gt
+
+
+def quick_sort(a, l, r):
+    if l >= r:
+        return
+
+    m1, m2 = partition3(a, l, r)
+
+    quick_sort(a, l, m1 - 1)
+    quick_sort(a, m2 + 1, r)
+
+
+n = int(input())
+a = list(map(int, input().split()))
+
+quick_sort(a, 0, n - 1)
+
+print(*a)
+
+
+
+5. Sample Input and Output
+Input:
+5
+2 3 9 2 2
+
+Output:
+2 2 2 3 9
+
+
+6. Complexity
+- Average Time Complexity: O(n log n)
+- Worst-case Time Complexity: O(n²)
+- Space Complexity: O(n) worst case due to recursion.
+PROGRAM 4 – NUMBER OF INVERSIONS
+1. Problem Statement
+Given an array of integers, count the number of inversions in the array.
+
+An inversion is a pair of indices (i, j) such that:
+\[
+i<j \quad \text{and} \quad a[i]>a[j]
+\]
+
+2. Concept – Merge Sort
+Merge Sort is a Divide and Conquer algorithm.
+
+It divides the array into two halves, sorts them and merges them.
+
+During merging, we count the inversions.
+3. Example
+Array:
+[2, 3, 9, 2, 9]
+
+
+Inversions:
+- (3, 2)
+- (9, 2)
+Total inversions = 2.
+4. Algorithm
+1. Divide the array into two halves.
+2. Count inversions in the left half.
+3. Count inversions in the right half.
+4. Merge both halves.
+5. Count cross inversions during merging.
+6. Return the total count.
+5. Python Program
+
+def merge_sort(a):
+    if len(a) <= 1:
+        return a, 0
+
+    mid = len(a) // 2
+
+    left, inv_left = merge_sort(a[:mid])
+    right, inv_right = merge_sort(a[mid:])
+
+    merged = []
+    i = j = 0
+    inversions = inv_left + inv_right
+
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            inversions += len(left) - i
+            j += 1
+
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+
+    return merged, inversions
+
+
+n = int(input())
+a = list(map(int, input().split()))
+
+sorted_array, result = merge_sort(a)
+
+print(result)
+
+
+
+6. Sample Input and Output
+Input:
+5
+2 3 9 2 9
+
+Output:
+2
+
+
+7. Complexity
+- Time Complexity: O(n log n)
+- Space Complexity: O(n)
+PROGRAM 5 – ORGANIZING A LOTTERY
+1. Problem Statement
+Given a collection of segments and points, find how many segments contain each point.
+
+A point is covered by a segment if it lies between the segment's starting and ending positions, including both endpoints.
+2. Concept
+We use Sorting and Binary Search.
+
+For each point:
+- Count the segments starting before or at the point.
+- Count the segments ending before the point.
+Formula:
+\[
+Count=Starts\leq Point-Ends<Point
+\]
+
+3. Algorithm
+1. Read the number of segments and points.
+2. Read the starting and ending positions.
+3. Store all starting points separately.
+4. Store all ending points separately.
+5. Sort both lists.
+6. For each query point, use binary search to count starts and ends.
+7. Print the result.
+4. Python Program
+
+from bisect import bisect_left, bisect_right
+
+
+def fast_count_segments(starts, ends, points):
+    starts.sort()
+    ends.sort()
+
+    result = []
+
+    for point in points:
+        left = bisect_right(starts, point)
+        right = bisect_left(ends, point)
+
+        result.append(left - right)
+
+    return result
+
+
+s, p = map(int, input().split())
+
+starts = []
+ends = []
+
+for i in range(s):
+    a, b = map(int, input().split())
+    starts.append(a)
+    ends.append(b)
+
+points = list(map(int, input().split()))
+
+print(*fast_count_segments(starts, ends, points))
+
+
+
+5. Sample Input and Output
+Input:
+2 3
+0 5
+7 10
+1 6 11
+
+Output:
+1 0 0
+
+
+Explanation:
+- Point 1 belongs to segment [0, 5].
+- Point 6 belongs to no segment.
+- Point 11 belongs to no segment.
+6. Complexity
+- Time Complexity: O((s+p) log(s+p))
+- Space Complexity: O(s+p)
+PROGRAM 6 – CLOSEST POINTS
+1. Problem Statement
+Given a set of points in a two-dimensional plane, find the minimum distance between any two points.
+2. Concept – Closest Pair of Points
+We use the Divide and Conquer technique.
+
+The algorithm divides the points into two halves, finds the closest pair in each half, and checks points near the dividing line.
+
+Distance Formula:
+\[
+d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
+\]
+
+3. Algorithm
+1. Read the number of points.
+2. Read the x and y coordinates.
+3. Sort points according to x-coordinate.
+4. Divide the points into two halves.
+5. Find the minimum distance in both halves.
+6. Check points near the middle dividing line.
+7. Return the minimum distance.
+4. Python Program
+
+import math
+
+
+def distance(p1, p2):
+    return math.hypot(p1[0] - p2[0],
+                      p1[1] - p2[1])
+
+
+def closest_pair(points):
+    points.sort()
+
+    def solve(px):
+        n = len(px)
+
+        if n <= 3:
+            return min(
+                (distance(px[i], px[j])
+                 for i in range(n)
+                 for j in range(i + 1, n)),
+                default=float('inf')
+            )
+
+        mid = n // 2
+        mid_x = px[mid][0]
+
+        left = px[:mid]
+        right = px[mid:]
+
+        d = min(solve(left), solve(right))
+
+        strip = [p for p in px
+                 if abs(p[0] - mid_x) < d]
+
+        strip.sort(key=lambda p: p[1])
+
+        for i in range(len(strip)):
+            for j in range(i + 1, len(strip)):
+                if strip[j][1] - strip[i][1] >= d:
+                    break
+
+                d = min(d, distance(strip[i], strip[j]))
+
+        return d
+
+    if len(points) < 2:
+        return 0.0
+
+    return solve(points)
+
+
+n = int(input())
+points = []
+
+for i in range(n):
+    x, y = map(int, input().split())
+    points.append((x, y))
+
+print("{:.9f}".format(closest_pair(points)))
+
+
+
+5. Sample Input and Output
+Input:
+4
+0 0
+3 4
+1 1
+2 2
+
+Output:
+1.414213562
+
+
+Explanation:
+
+The closest points are (1, 1) and (2, 2).
+\[
+d=\sqrt{(2-1)^2+(2-1)^2}
+\]
+
+\[
+d=\sqrt{2}=1.414213562
+\]
+
+6. Complexity
+- Time Complexity: O(n log² n) for this implementation.
+- Space Complexity: O(n).
+Note: The standard optimized closest-pair algorithm maintains points sorted by both x and y coordinates and achieves O(n log n). This implementation uses a simpler strip sorting approach.
+IMPORTANT REVISION – MODULE 4
+Divide and Conquer summary
+Program	Algorithm	Time Complexity
+Binary Search	Binary Search	O(log n)
+Majority Element	Boyer-Moore Voting	O(n)
+Improving QuickSort	Three-way QuickSort	O(n log n) average
+Number of Inversions	Merge Sort	O(n log n)
+Organizing a Lottery	Sorting + Binary Search	O((s+p) log(s+p))
+Closest Points	Divide and Conquer	O(n log² n) in the above implementation
+Important Python concepts
+1. // – Integer division.
+2. sort() – Sorting.
+3. bisect_left() – Finds insertion position on the left.
+4. bisect_right() – Finds insertion position on the right.
+5. Recursion – A function calling itself.
+6. math.hypot() – Calculates distance.
+7. extend() – Adds multiple elements to a list.
+8. abs() – Returns absolute value.
