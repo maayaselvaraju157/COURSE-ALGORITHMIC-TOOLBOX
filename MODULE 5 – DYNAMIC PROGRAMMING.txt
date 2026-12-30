@@ -1,0 +1,753 @@
+MODULE 5 – DYNAMIC PROGRAMMING
+Algorithmic Toolbox – UC San Diego
+Python
+Beginner Level
+8 Programming Problems
+
+1. Introduction
+Definition:
+
+Dynamic Programming (DP) is an algorithmic technique used to solve complex problems by dividing them into smaller overlapping subproblems and storing their results to avoid repeated calculations.
+Important characteristics
+1. Breaks a problem into smaller subproblems.
+2. Stores previously calculated results.
+3. Avoids repeated calculations.
+4. Improves program efficiency.
+5. Commonly uses arrays or tables.
+Two main approaches
+1. Memoization (Top-Down)
+- Uses recursion.
+- Stores previously calculated results.
+2. Tabulation (Bottom-Up)
+- Uses loops.
+- Solves smaller problems first.
+- Stores results in a table.
+Real-life example
+Suppose you want to calculate Fibonacci(5).
+
+Instead of calculating Fibonacci(3) repeatedly, Dynamic Programming stores the previously calculated values and reuses them.
+PROGRAM 1 – MONEY CHANGE AGAIN
+1. Problem Statement
+Given an amount of money, find the minimum number of coins required to change the given amount using denominations 1, 3 and 4.
+2. Concept
+We use Dynamic Programming to find the minimum number of coins.
+
+Unlike the earlier Greedy Money Change problem, here Greedy does not always give the optimal answer.
+
+Formula:
+\[
+DP[i]=1+\min(DP[i-1],DP[i-3],DP[i-4])
+\]
+
+Only consider denominations that do not exceed i.
+3. Algorithm
+1. Read the amount of money.
+2. Create a DP array.
+3. Initialize DP[0] = 0.
+4. Calculate the minimum coins for each amount.
+5. Store the result.
+6. Print DP[money].
+4. Python Program
+
+def money_change(money):
+    coins = [1, 3, 4]
+
+    dp = [float('inf')] * (money + 1)
+    dp[0] = 0
+
+    for i in range(1, money + 1):
+        for coin in coins:
+            if i >= coin:
+                dp[i] = min(dp[i],
+                            dp[i - coin] + 1)
+
+    return dp[money]
+
+
+money = int(input())
+print(money_change(money))
+
+
+
+5. Sample Input and Output
+Input:
+6
+
+Output:
+2
+
+
+Explanation:
+
+6 = 3 + 3
+
+Minimum number of coins = 2.
+
+Complexity:
+- Time: O(money)
+- Space: O(money)
+PROGRAM 2 – PRIMITIVE CALCULATOR
+1. Problem Statement
+Given an integer n, find the minimum number of operations required to obtain n starting from 1.
+
+Allowed operations:
+1. Multiply the current number by 2.
+2. Multiply the current number by 3.
+3. Add 1 to the current number.
+Print the minimum number of operations and the sequence of numbers.
+2. Concept
+We use Dynamic Programming to find the minimum number of operations.
+
+For each number, we calculate the minimum operations required to reach it.
+
+Formula:
+\[
+DP[i]=1+\min(DP[i-1],DP[i/2],DP[i/3])
+\]
+
+Use division terms only when i is divisible by 2 or 3.
+3. Algorithm
+1. Read integer n.
+2. Create a DP array.
+3. Initialize DP[1] = 0.
+4. Calculate minimum operations for every number.
+5. Store the previous number used.
+6. Reconstruct the sequence.
+7. Print the minimum operations and sequence.
+4. Python Program
+
+def primitive_calculator(n):
+    dp = [0] * (n + 1)
+    parent = [0] * (n + 1)
+
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + 1
+        parent[i] = i - 1
+
+        if i % 2 == 0 and dp[i // 2] + 1 < dp[i]:
+            dp[i] = dp[i // 2] + 1
+            parent[i] = i // 2
+
+        if i % 3 == 0 and dp[i // 3] + 1 < dp[i]:
+            dp[i] = dp[i // 3] + 1
+            parent[i] = i // 3
+
+    sequence = []
+    current = n
+
+    while current > 0:
+        sequence.append(current)
+        if current == 1:
+            break
+        current = parent[current]
+
+    sequence.reverse()
+
+    return dp[n], sequence
+
+
+n = int(input())
+
+count, sequence = primitive_calculator(n)
+
+print(count)
+print(*sequence)
+
+
+
+5. Sample Input and Output
+Input:
+10
+
+Output:
+3
+1 3 9 10
+
+
+Explanation:
+
+1 → 3 → 9 → 10
+
+Operations = 3.
+
+Complexity:
+- Time: O(n)
+- Space: O(n)
+PROGRAM 3 – EDIT DISTANCE
+1. Problem Statement
+Given two strings, find the minimum number of operations required to convert the first string into the second string.
+
+Allowed operations:
+1. Insert a character.
+2. Delete a character.
+3. Replace a character.
+2. Concept
+Edit Distance is the minimum number of operations required to convert one string into another.
+
+It is also called Levenshtein Distance.
+
+Formula:
+
+If characters are equal:
+\[
+DP[i][j]=DP[i-1][j-1]
+\]
+
+Otherwise:
+\[
+DP[i][j]=1+\min
+\begin{cases}
+DP[i-1][j]\\
+DP[i][j-1]\\
+DP[i-1][j-1]
+\end{cases}
+\]
+
+3. Algorithm
+1. Read two strings.
+2. Create a 2D DP table.
+3. Initialize the first row and column.
+4. Compare the characters.
+5. Calculate insertion, deletion and replacement costs.
+6. Store the minimum cost.
+7. Print the final DP value.
+4. Python Program
+
+def edit_distance(s, t):
+    m = len(s)
+    n = len(t)
+
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+
+    for i in range(m + 1):
+        dp[i][0] = i
+
+    for j in range(n + 1):
+        dp[0][j] = j
+
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+
+            if s[i - 1] == t[j - 1]:
+                cost = 0
+            else:
+                cost = 1
+
+            dp[i][j] = min(
+                dp[i - 1][j] + 1,
+                dp[i][j - 1] + 1,
+                dp[i - 1][j - 1] + cost
+            )
+
+    return dp[m][n]
+
+
+s = input().strip()
+t = input().strip()
+
+print(edit_distance(s, t))
+
+
+
+5. Sample Input and Output
+Input:
+short
+ports
+
+Output:
+3
+
+
+Complexity:
+- Time: O(m × n)
+- Space: O(m × n)
+PROGRAM 4 – LONGEST COMMON SUBSEQUENCE (LCS)
+1. Problem Statement
+Given two sequences, find the length of their longest common subsequence.
+
+A subsequence is a sequence obtained by deleting zero or more elements without changing the order of the remaining elements.
+2. Concept
+We use Dynamic Programming to find the longest common subsequence.
+
+Formula:
+
+If elements are equal:
+\[
+DP[i][j]=DP[i-1][j-1]+1
+\]
+
+Otherwise:
+\[
+DP[i][j]=\max(DP[i-1][j],DP[i][j-1])
+\]
+
+3. Example
+Sequence 1:
+2 7 5 1
+
+
+Sequence 2:
+2 5 1
+
+
+Common subsequence:
+2 5 1
+
+
+Length = 3.
+4. Algorithm
+1. Read the two sequences.
+2. Create a 2D DP table.
+3. Compare the elements.
+4. If equal, add 1 to the diagonal value.
+5. Otherwise, take the maximum of the top and left values.
+6. Print the final DP value.
+5. Python Program
+
+def lcs(a, b):
+    m = len(a)
+    n = len(b)
+
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j],
+                               dp[i][j - 1])
+
+    return dp[m][n]
+
+
+m = int(input())
+a = list(map(int, input().split()))
+
+n = int(input())
+b = list(map(int, input().split()))
+
+print(lcs(a, b))
+
+
+
+6. Sample Input and Output
+Input:
+4
+2 7 5 1
+3
+2 5 1
+
+Output:
+3
+
+
+Complexity:
+- Time: O(m × n)
+- Space: O(m × n)
+PROGRAM 5 – LONGEST COMMON SUBSEQUENCE OF THREE SEQUENCES
+1. Problem Statement
+Given three sequences, find the length of their longest common subsequence.
+2. Concept
+This problem is an extension of the two-sequence LCS problem.
+
+We use a three-dimensional DP table.
+
+Formula:
+
+If all three elements are equal:
+\[
+DP[i][j][k]=DP[i-1][j-1][k-1]+1
+\]
+
+Otherwise:
+\[
+DP[i][j][k]=\max
+\begin{cases}
+DP[i-1][j][k]\\
+DP[i][j-1][k]\\
+DP[i][j][k-1]
+\end{cases}
+\]
+
+3. Algorithm
+1. Read three sequences.
+2. Create a 3D DP table.
+3. Compare the current elements of all sequences.
+4. If all are equal, add 1 to the diagonal value.
+5. Otherwise, take the maximum of three previous states.
+6. Print the final DP value.
+4. Python Program
+
+def lcs3(a, b, c):
+    n = len(a)
+    m = len(b)
+    p = len(c)
+
+    dp = [[[0] * (p + 1)
+           for _ in range(m + 1)]
+          for _ in range(n + 1)]
+
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            for k in range(1, p + 1):
+
+                if (a[i - 1] == b[j - 1] ==
+                        c[k - 1]):
+
+                    dp[i][j][k] = (
+                        dp[i - 1][j - 1][k - 1] + 1
+                    )
+
+                else:
+                    dp[i][j][k] = max(
+                        dp[i - 1][j][k],
+                        dp[i][j - 1][k],
+                        dp[i][j][k - 1]
+                    )
+
+    return dp[n][m][p]
+
+
+n = int(input())
+a = list(map(int, input().split()))
+
+m = int(input())
+b = list(map(int, input().split()))
+
+p = int(input())
+c = list(map(int, input().split()))
+
+print(lcs3(a, b, c))
+
+
+
+5. Sample Input and Output
+Input:
+3
+1 2 3
+3
+2 1 3
+3
+1 3 5
+
+Output:
+2
+
+
+Common subsequence:
+1 3
+
+
+Length = 2.
+
+Complexity:
+- Time: O(n × m × p)
+- Space: O(n × m × p)
+PROGRAM 6 – MAXIMUM AMOUNT OF GOLD
+1. Problem Statement
+Given the capacity of a bag and the weights of available gold bars, find the maximum total weight that can fit into the bag without exceeding its capacity.
+
+Each gold bar can be selected only once.
+2. Concept – 0/1 Knapsack
+We use Dynamic Programming to select gold bars with maximum total weight.
+
+Unlike Fractional Knapsack, we cannot divide an item.
+
+Formula:
+\[
+DP[i][w]=\max(DP[i-1][w],DP[i-1][w-w_i]+w_i)
+\]
+
+The second option is considered only when the item fits.
+3. Algorithm
+1. Read the bag capacity.
+2. Read the number of gold bars.
+3. Read their weights.
+4. Create a DP table.
+5. Check whether each gold bar fits.
+6. Calculate the maximum possible weight.
+7. Print the result.
+4. Python Program
+
+def maximum_gold(W, weights):
+    dp = [0] * (W + 1)
+
+    for weight in weights:
+        for w in range(W, weight - 1, -1):
+            dp[w] = max(dp[w],
+                        dp[w - weight] + weight)
+
+    return dp[W]
+
+
+W, n = map(int, input().split())
+weights = list(map(int, input().split()))
+
+print(maximum_gold(W, weights))
+
+
+
+5. Sample Input and Output
+Input:
+10 3
+1 4 8
+
+Output:
+9
+
+
+Explanation:
+
+Choose weights:
+1 + 8 = 9
+
+
+Bag capacity = 10.
+
+Maximum weight = 9.
+
+Complexity:
+- Time: O(n × W)
+- Space: O(W)
+PROGRAM 7 – PARTITIONING SOUVENIRS
+1. Problem Statement
+Given a collection of souvenirs with different weights, determine whether they can be divided into three groups such that each group has the same total weight.
+
+Each souvenir must belong to exactly one group.
+
+Print 1 if possible; otherwise, print 0.
+2. Concept – 3-Way Partition
+We use Dynamic Programming and Backtracking to divide the items into three groups.
+
+First, calculate the total weight.
+\[
+Target=\frac{TotalWeight}{3}
+\]
+
+If the total weight is not divisible by 3, partitioning is impossible.
+
+Each group must have weight equal to Target.
+3. Algorithm
+1. Read the number of souvenirs.
+2. Read their weights.
+3. Calculate the total weight.
+4. Check whether the total is divisible by 3.
+5. Check whether three groups can be formed with equal weight.
+6. Print 1 or 0.
+4. Python Program
+
+def partition3(weights):
+    n = len(weights)
+
+    if n < 3:
+        return 0
+
+    total = sum(weights)
+
+    if total % 3 != 0:
+        return 0
+
+    target = total // 3
+
+    if max(weights) > target:
+        return 0
+
+    # dp[a][b] indicates whether two groups
+    # with sums a and b can be formed.
+    dp = [[False] * (target + 1)
+          for _ in range(target + 1)]
+
+    dp[0][0] = True
+
+    for weight in weights:
+        for a in range(target, -1, -1):
+            for b in range(target, -1, -1):
+                if dp[a][b]:
+                    if a + weight <= target:
+                        dp[a + weight][b] = True
+
+                    if b + weight <= target:
+                        dp[a][b + weight] = True
+
+    return int(dp[target][target])
+
+
+n = int(input())
+weights = list(map(int, input().split()))
+
+print(partition3(weights))
+
+
+
+5. Sample Input and Output
+Input:
+4
+3 3 3 3
+
+Output:
+0
+
+
+Explanation:
+
+Total weight = 12.
+
+Target weight = 12 / 3 = 4.
+
+Each souvenir weighs 3, so three groups of weight 4 cannot be formed.
+
+Therefore, output = 0.
+
+Another example:
+Input:
+6
+1 1 1 1 1 1
+
+Output:
+1
+
+
+Each group receives two souvenirs.
+
+Complexity:
+- Time: O(n × Target²)
+- Space: O(Target²)
+PROGRAM 8 – MAXIMUM VALUE OF AN ARITHMETIC EXPRESSION
+1. Problem Statement
+Given an arithmetic expression containing digits and the operators +, - and *, find the maximum possible value by placing parentheses in different ways.
+2. Concept – Dynamic Programming
+We use Dynamic Programming to calculate the minimum and maximum possible values of every subexpression.
+
+For example:
+5 - 8 + 7
+
+
+Different parenthesizations can produce different results.
+
+Our goal is to find the maximum value.
+3. Algorithm
+1. Read the arithmetic expression.
+2. Separate numbers and operators.
+3. Create minimum and maximum DP tables.
+4. Calculate possible results for different parenthesizations.
+5. Store minimum and maximum values.
+6. Print the maximum possible value.
+4. Python Program
+
+def evaluate(a, b, op):
+    if op == '+':
+        return a + b
+    elif op == '-':
+        return a - b
+    else:
+        return a * b
+
+
+def maximum_value(expression):
+    digits = []
+    operators = []
+
+    for i, ch in enumerate(expression):
+        if i % 2 == 0:
+            digits.append(int(ch))
+        else:
+            operators.append(ch)
+
+    n = len(digits)
+
+    minimum = [[0] * n for _ in range(n)]
+    maximum = [[0] * n for _ in range(n)]
+
+    for i in range(n):
+        minimum[i][i] = digits[i]
+        maximum[i][i] = digits[i]
+
+    for s in range(1, n):
+        for i in range(n - s):
+            j = i + s
+
+            minimum[i][j] = float('inf')
+            maximum[i][j] = float('-inf')
+
+            for k in range(i, j):
+                op = operators[k]
+
+                values = [
+                    evaluate(maximum[i][k],
+                             maximum[k + 1][j], op),
+
+                    evaluate(maximum[i][k],
+                             minimum[k + 1][j], op),
+
+                    evaluate(minimum[i][k],
+                             maximum[k + 1][j], op),
+
+                    evaluate(minimum[i][k],
+                             minimum[k + 1][j], op)
+                ]
+
+                minimum[i][j] = min(
+                    minimum[i][j], *values
+                )
+
+                maximum[i][j] = max(
+                    maximum[i][j], *values
+                )
+
+    return maximum[0][n - 1]
+
+
+expression = input().strip()
+print(maximum_value(expression))
+
+
+
+5. Sample Input and Output
+Input:
+5-8+7*4-8+9
+
+Output:
+200
+
+
+Explanation:
+
+The algorithm checks different possible parenthesizations and returns the maximum possible value.
+
+Complexity:
+- Time: O(n³)
+- Space: O(n²)
+MODULE 5 – IMPORTANT REVISION NOTES
+1. Dynamic Programming Summary
+Program	Main concept
+Money Change Again	Minimum coins
+Primitive Calculator	Minimum operations
+Edit Distance	String comparison
+LCS of Two Sequences	2D DP
+LCS of Three Sequences	3D DP
+Maximum Amount of Gold	0/1 Knapsack
+Partitioning Souvenirs	3-way partition
+Maximum Value of Arithmetic Expression	Min-Max DP
+2. Important formulas
+Topic	Formula / Concept
+Money Change	Minimum number of coins
+Primitive Calculator	Minimum operations
+Edit Distance	Insert, Delete, Replace
+LCS	Match → diagonal + 1
+LCS mismatch	Maximum of top and left
+Maximum Gold	0/1 Knapsack
+Partition Souvenirs	Total / 3
+Arithmetic Expression	Minimum and maximum DP
+3. Important Python concepts
+1. float('inf') – Represents infinity.
+2. min() – Finds minimum value.
+3. max() – Finds maximum value.
+4. 2D List – Stores DP table values.
+5. 3D List – Stores three-sequence DP values.
+6. range() – Repeats operations.
+7. append() – Adds elements.
+8. reverse() – Reverses a list.
+9. Recursion – Function calling itself.
+10. Backtracking – Reconstructs or explores possible solutions.
